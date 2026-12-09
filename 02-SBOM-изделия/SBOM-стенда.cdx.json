@@ -1,0 +1,119 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:1450d709-a97e-5e84-8dfe-ca3360b3eae8",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "AUTH test stand",
+      "version": "0.1.0",
+      "bom-ref": "pkg:generic/secure-messaging-platform-auth-test-stand@0.1.0",
+      "purl": "pkg:generic/secure-messaging-platform-auth-test-stand@0.1.0"
+    }
+  },
+  "components": [
+    {
+      "type": "container",
+      "name": "PostgreSQL",
+      "bom-ref": "auth:postgres",
+      "scope": "required",
+      "purl": "pkg:oci/postgres",
+      "properties": [
+        {
+          "name": "auth:source-scope",
+          "value": "Внешняя СУБД, Compose"
+        },
+        {
+          "name": "auth:version-declaration",
+          "value": "Тег 17, без digest"
+        },
+        {
+          "name": "auth:runtime-version-verified",
+          "value": "false"
+        },
+        {
+          "name": "auth:declared-image-tag",
+          "value": "17"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://www.postgresql.org/about/licence/"
+        },
+        {
+          "type": "distribution",
+          "url": "https://www.postgresql.org/about/licence/"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "PostgreSQL"
+          }
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "name": "Mailpit",
+      "bom-ref": "auth:mailpit",
+      "scope": "optional",
+      "purl": "pkg:oci/mailpit",
+      "properties": [
+        {
+          "name": "auth:source-scope",
+          "value": "Тестовая SMTP-служба, Compose override"
+        },
+        {
+          "name": "auth:version-declaration",
+          "value": "Тег v1.33.1, без digest"
+        },
+        {
+          "name": "auth:runtime-version-verified",
+          "value": "false"
+        },
+        {
+          "name": "auth:declared-image-tag",
+          "value": "v1.33.1"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/axllent/mailpit/blob/v1.33.1/LICENSE"
+        },
+        {
+          "type": "distribution",
+          "url": "https://hub.docker.com/r/axllent/mailpit"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:generic/secure-messaging-platform-auth-test-stand@0.1.0",
+      "dependsOn": [
+        "auth:mailpit",
+        "auth:postgres"
+      ]
+    }
+  ],
+  "compositions": [
+    {
+      "aggregate": "incomplete",
+      "assemblies": [
+        "pkg:generic/secure-messaging-platform-auth-test-stand@0.1.0"
+      ]
+    }
+  ]
+}

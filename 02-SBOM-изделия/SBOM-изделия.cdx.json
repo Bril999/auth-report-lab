@@ -3,7 +3,7 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
   "serialNumber": "urn:uuid:6f727957-c425-5368-af7d-baf3da0f66e4",
-  "version": 1,
+  "version": 2,
   "metadata": {
     "timestamp": "2026-12-09T14:29:42Z",
     "authors": [
@@ -277,6 +277,13 @@
           "type": "website",
           "url": "https://packages.ubuntu.com/noble/ca-certificates"
         }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Составная"
+          }
+        }
       ]
     },
     {
@@ -312,88 +319,11 @@
           "type": "distribution",
           "url": "https://hub.docker.com/_/ubuntu"
         }
-      ]
-    },
-    {
-      "type": "container",
-      "name": "PostgreSQL",
-      "bom-ref": "auth:postgres",
-      "scope": "required",
-      "purl": "pkg:oci/postgres",
-      "properties": [
-        {
-          "name": "auth:source-scope",
-          "value": "Внешняя СУБД, Compose"
-        },
-        {
-          "name": "auth:version-declaration",
-          "value": "Тег 17, без digest"
-        },
-        {
-          "name": "auth:runtime-version-verified",
-          "value": "false"
-        },
-        {
-          "name": "auth:declared-image-tag",
-          "value": "17"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "website",
-          "url": "https://www.postgresql.org/about/licence/"
-        },
-        {
-          "type": "distribution",
-          "url": "https://www.postgresql.org/about/licence/"
-        }
       ],
       "licenses": [
         {
           "license": {
-            "id": "PostgreSQL"
-          }
-        }
-      ]
-    },
-    {
-      "type": "container",
-      "name": "Mailpit",
-      "bom-ref": "auth:mailpit",
-      "scope": "optional",
-      "purl": "pkg:oci/mailpit",
-      "properties": [
-        {
-          "name": "auth:source-scope",
-          "value": "Тестовая SMTP-служба, Compose override"
-        },
-        {
-          "name": "auth:version-declaration",
-          "value": "Тег v1.33.1, без digest"
-        },
-        {
-          "name": "auth:runtime-version-verified",
-          "value": "false"
-        },
-        {
-          "name": "auth:declared-image-tag",
-          "value": "v1.33.1"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "website",
-          "url": "https://github.com/axllent/mailpit/blob/v1.33.1/LICENSE"
-        },
-        {
-          "type": "distribution",
-          "url": "https://hub.docker.com/r/axllent/mailpit"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
+            "name": "Составная"
           }
         }
       ]
@@ -409,9 +339,7 @@
         "auth:libjsoncpp25",
         "auth:libpq5",
         "auth:ca-certificates",
-        "auth:ubuntu",
-        "auth:postgres",
-        "auth:mailpit"
+        "auth:ubuntu"
       ]
     },
     {

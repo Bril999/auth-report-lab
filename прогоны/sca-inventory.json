@@ -16,7 +16,14 @@
       "spec": "APT без закрепления",
       "catalog": "1.8.7+ds-1.1build1",
       "license": "MIT",
-      "link": "https://github.com/drogonframework/drogon/blob/master/LICENSE"
+      "link": "https://github.com/drogonframework/drogon/blob/master/LICENSE",
+      "license_status": "upstream_reference_only",
+      "runtime_version": null,
+      "copyright_verified": false,
+      "spdx_reference": "https://spdx.pikov.expert/MIT.html",
+      "risk": "Высокий: обработка HTTP-запросов",
+      "known_vulnerabilities": "Точная версия не проверена",
+      "decision": "Оставить условно. Замена потребует переработать HTTP-слой."
     },
     {
       "name": "libcurl",
@@ -24,7 +31,14 @@
       "role": "Прямая, SMTP",
       "spec": "CMake ≥ 7.85, APT без закрепления",
       "license": "curl",
-      "link": "https://curl.se/docs/copyright.html"
+      "link": "https://curl.se/docs/copyright.html",
+      "license_status": "upstream_reference_only",
+      "runtime_version": null,
+      "copyright_verified": false,
+      "spdx_reference": "https://spdx.pikov.expert/curl.html",
+      "risk": "Высокий: SMTP и транспорт секретов",
+      "known_vulnerabilities": "CVE-2026-11856. HTTP-путь в AUTH недостижим",
+      "decision": "Оставить. Подтвердить актуальную версию Noble, минимум для этой CVE — 8.5.0-2ubuntu10.12."
     },
     {
       "name": "OpenSSL (libcrypto)",
@@ -32,7 +46,14 @@
       "role": "Прямая, PBKDF2, хэши, ГСЧ",
       "spec": "Ветка 3.x, APT без закрепления",
       "license": "Apache-2.0",
-      "link": "https://openssl-library.org/source/license/"
+      "link": "https://openssl-library.org/source/license/",
+      "license_status": "upstream_reference_only",
+      "runtime_version": null,
+      "copyright_verified": false,
+      "spdx_reference": "https://spdx.pikov.expert/Apache-2.0.html",
+      "risk": "Высокий: PBKDF2, случайные числа, хэши",
+      "known_vulnerabilities": "Точная версия не проверена",
+      "decision": "Оставить. Получать исправления Noble и запускать тесты PBKDF2."
     },
     {
       "name": "Trantor",
@@ -41,7 +62,14 @@
       "spec": "APT без закрепления",
       "license": "BSD-3-Clause",
       "link": "https://github.com/an-tao/trantor/blob/master/License",
-      "use": "Базовая лицензия upstream, файл включает сторонние уведомления."
+      "use": "Базовая лицензия upstream, файл включает сторонние уведомления.",
+      "license_status": "upstream_reference_only",
+      "runtime_version": null,
+      "copyright_verified": false,
+      "spdx_reference": "https://spdx.pikov.expert/BSD-3-Clause.html",
+      "risk": "Высокий: сеть и рабочие очереди Drogon",
+      "known_vulnerabilities": "Точная версия не проверена",
+      "decision": "Оставить совместимую с Drogon сборку. Проверить транзитивную зависимость по версии пакета."
     },
     {
       "name": "JsonCpp",
@@ -50,7 +78,14 @@
       "spec": "APT без закрепления",
       "license": "MIT",
       "link": "https://github.com/open-source-parsers/jsoncpp/blob/master/LICENSE",
-      "use": "MIT как доступный вариант условий upstream."
+      "use": "MIT как доступный вариант условий upstream.",
+      "license_status": "upstream_reference_only",
+      "runtime_version": null,
+      "copyright_verified": false,
+      "spdx_reference": "https://spdx.pikov.expert/MIT.html",
+      "risk": "Высокий: разбор внешнего JSON",
+      "known_vulnerabilities": "Точная версия не проверена",
+      "decision": "Оставить совместимую с Drogon сборку. Проверить поддерживаемую версию и ограничения ввода."
     },
     {
       "name": "libpq",
@@ -58,15 +93,28 @@
       "role": "Транзитивная через Drogon, клиент БД",
       "spec": "APT без закрепления",
       "license": "PostgreSQL",
-      "link": "https://www.postgresql.org/about/licence/"
+      "link": "https://www.postgresql.org/about/licence/",
+      "license_status": "upstream_reference_only",
+      "runtime_version": null,
+      "copyright_verified": false,
+      "spdx_reference": "https://spdx.pikov.expert/PostgreSQL.html",
+      "risk": "Высокий: доступ к хранилищу учётных данных",
+      "known_vulnerabilities": "Точная версия не проверена",
+      "decision": "Оставить поддерживаемый клиент PostgreSQL. Отслеживать обновления Noble."
     },
     {
       "name": "CA certificates",
       "package": "ca-certificates",
       "role": "Среда исполнения, цепочки доверия TLS",
       "spec": "APT без закрепления",
-      "license": null,
-      "link": "https://packages.ubuntu.com/noble/ca-certificates"
+      "license": "Составная",
+      "link": "https://packages.ubuntu.com/noble/ca-certificates",
+      "license_status": "declared_composite",
+      "runtime_version": null,
+      "copyright_verified": false,
+      "risk": "Средний: состав доверенных УЦ",
+      "known_vulnerabilities": "Точная версия не проверена",
+      "decision": "Оставить и обновлять. Проверять политику доверенных УЦ."
     },
     {
       "name": "Ubuntu",
@@ -74,29 +122,15 @@
       "role": "Базовый образ сборки и исполнения",
       "spec": "Тег 24.04, без digest",
       "tag": "24.04",
-      "license": null,
+      "license": "Составная",
       "link": "https://hub.docker.com/_/ubuntu",
-      "image": "library/ubuntu"
-    },
-    {
-      "name": "PostgreSQL",
-      "package": "postgres",
-      "role": "Внешняя СУБД, Compose",
-      "spec": "Тег 17, без digest",
-      "tag": "17",
-      "license": "PostgreSQL",
-      "link": "https://www.postgresql.org/about/licence/",
-      "image": "library/postgres"
-    },
-    {
-      "name": "Mailpit",
-      "package": "mailpit",
-      "role": "Тестовая SMTP-служба, Compose override",
-      "spec": "Тег v1.33.1, без digest",
-      "tag": "v1.33.1",
-      "license": "MIT",
-      "link": "https://github.com/axllent/mailpit/blob/v1.33.1/LICENSE",
-      "image": "axllent/mailpit"
+      "image": "library/ubuntu",
+      "license_status": "declared_composite",
+      "runtime_version": null,
+      "copyright_verified": false,
+      "risk": "Высокий: общий состав и обновления образа",
+      "known_vulnerabilities": "Пакеты образа требуют отдельной сверки",
+      "decision": "Оставить Noble. Привязать проверку к ID или digest и обновлять контролируемо."
     }
   ],
   "runtime_inventory": "not_collected",
@@ -107,7 +141,18 @@
       "package": "libcurl4t64",
       "distribution": "Ubuntu 24.04",
       "fixed_at": "8.5.0-2ubuntu10.12",
-      "assessment": "undetermined_without_installed_version"
+      "assessment": "not_affected_in_reviewed_auth_execution_path",
+      "cve": "CVE-2026-11856",
+      "package_status": "undetermined_without_installed_version",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "evidence": [
+        "01-Изделие/src/services/smtp_mailer.cpp:82–98",
+        "01-Изделие/src/services/smtp_mailer.cpp:125–155"
+      ]
     }
-  ]
+  ],
+  "boundary": {
+    "product": "smp_auth binary and Ubuntu Noble runtime used by AUTH",
+    "stand": "PostgreSQL and Mailpit as separate containers; see SBOM-стенда.cdx.json"
+  }
 }
