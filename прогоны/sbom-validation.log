@@ -1,0 +1,4 @@
+CycloneDX 1.6: PASS
+Official JSON Schema (CycloneDX/specification ref 1.6): PASS
+bom-ref and dependsOn references: PASS
+10 components, declared inventory, completeness=incomplete

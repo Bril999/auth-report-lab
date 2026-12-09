@@ -1,0 +1,113 @@
+{
+  "snapshot": "0fdf8e933c91917038964dcb1ebc699c9fe330de",
+  "scope": "declared inventory",
+  "sources": [
+    "CMakeLists.txt",
+    "Dockerfile",
+    "compose.yaml",
+    "compose.mailpit.yaml",
+    "https://packages.ubuntu.com/noble/amd64/web/libdrogon1t64"
+  ],
+  "components": [
+    {
+      "name": "Drogon",
+      "package": "libdrogon1t64",
+      "role": "Прямая, HTTP API",
+      "spec": "APT без закрепления",
+      "catalog": "1.8.7+ds-1.1build1",
+      "license": "MIT",
+      "link": "https://github.com/drogonframework/drogon/blob/master/LICENSE"
+    },
+    {
+      "name": "libcurl",
+      "package": "libcurl4t64",
+      "role": "Прямая, SMTP",
+      "spec": "CMake ≥ 7.85, APT без закрепления",
+      "license": "curl",
+      "link": "https://curl.se/docs/copyright.html"
+    },
+    {
+      "name": "OpenSSL (libcrypto)",
+      "package": "libssl3t64",
+      "role": "Прямая, PBKDF2, хэши, ГСЧ",
+      "spec": "Ветка 3.x, APT без закрепления",
+      "license": "Apache-2.0",
+      "link": "https://openssl-library.org/source/license/"
+    },
+    {
+      "name": "Trantor",
+      "package": "libtrantor1",
+      "role": "Транзитивная, сеть и рабочие очереди",
+      "spec": "APT без закрепления",
+      "license": "BSD-3-Clause",
+      "link": "https://github.com/an-tao/trantor/blob/master/License",
+      "use": "Базовая лицензия upstream, файл включает сторонние уведомления."
+    },
+    {
+      "name": "JsonCpp",
+      "package": "libjsoncpp25",
+      "role": "Транзитивная через Drogon, JSON",
+      "spec": "APT без закрепления",
+      "license": "MIT",
+      "link": "https://github.com/open-source-parsers/jsoncpp/blob/master/LICENSE",
+      "use": "MIT как доступный вариант условий upstream."
+    },
+    {
+      "name": "libpq",
+      "package": "libpq5",
+      "role": "Транзитивная через Drogon, клиент БД",
+      "spec": "APT без закрепления",
+      "license": "PostgreSQL",
+      "link": "https://www.postgresql.org/about/licence/"
+    },
+    {
+      "name": "CA certificates",
+      "package": "ca-certificates",
+      "role": "Среда исполнения, цепочки доверия TLS",
+      "spec": "APT без закрепления",
+      "license": null,
+      "link": "https://packages.ubuntu.com/noble/ca-certificates"
+    },
+    {
+      "name": "Ubuntu",
+      "package": "ubuntu",
+      "role": "Базовый образ сборки и исполнения",
+      "spec": "Тег 24.04, без digest",
+      "tag": "24.04",
+      "license": null,
+      "link": "https://hub.docker.com/_/ubuntu",
+      "image": "library/ubuntu"
+    },
+    {
+      "name": "PostgreSQL",
+      "package": "postgres",
+      "role": "Внешняя СУБД, Compose",
+      "spec": "Тег 17, без digest",
+      "tag": "17",
+      "license": "PostgreSQL",
+      "link": "https://www.postgresql.org/about/licence/",
+      "image": "library/postgres"
+    },
+    {
+      "name": "Mailpit",
+      "package": "mailpit",
+      "role": "Тестовая SMTP-служба, Compose override",
+      "spec": "Тег v1.33.1, без digest",
+      "tag": "v1.33.1",
+      "license": "MIT",
+      "link": "https://github.com/axllent/mailpit/blob/v1.33.1/LICENSE",
+      "image": "axllent/mailpit"
+    }
+  ],
+  "runtime_inventory": "not_collected",
+  "scanner": "not_run",
+  "manual_advisories": [
+    {
+      "source": "https://ubuntu.com/security/notices/USN-8651-1",
+      "package": "libcurl4t64",
+      "distribution": "Ubuntu 24.04",
+      "fixed_at": "8.5.0-2ubuntu10.12",
+      "assessment": "undetermined_without_installed_version"
+    }
+  ]
+}

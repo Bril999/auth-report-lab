@@ -1,0 +1,10 @@
+GCC 14.2.0, flags: -fsanitize=address,undefined -fno-omit-frame-pointer
+ASAN_OPTIONS=detect_leaks=0:
+AUTH-14: OK
+exit=0
+
+ASAN_OPTIONS=detect_leaks=1:
+==8==LeakSanitizer has encountered a fatal error.
+==8==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==8==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+exit=1

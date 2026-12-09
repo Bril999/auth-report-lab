@@ -1,0 +1,79 @@
+
+src/password/pbkdf2_password_hasher.cpp
+exit=0
+
+src/password/stub_password_hasher.cpp
+exit=0
+
+src/validation/registration_validator.cpp
+exit=124
+
+src/services/recovery_codes.cpp
+In file included from /usr/include/x86_64-linux-gnu/c++/14/bits/c++allocator.h:33,
+                 from /usr/include/c++/14/bits/allocator.h:46,
+                 from /usr/include/c++/14/string:43,
+                 from include/auth/services/recovery_codes.h:3,
+                 from src/services/recovery_codes.cpp:1:
+In member function ‘constexpr std::__new_allocator<_Tp>::size_type std::__new_allocator<_Tp>::_M_max_size() const [with _Tp = std::__detail::_Hash_node_base*]’,
+    inlined from ‘_Tp* std::__new_allocator<_Tp>::allocate(size_type, const void*) [with _Tp = std::__detail::_Hash_node_base*]’ at /usr/include/c++/14/bits/new_allocator.h:134:46:
+/usr/include/c++/14/bits/new_allocator.h:233:57: warning: leak of ‘__alloc.std::__new_allocator<std::__detail::_Hash_node_base*>::allocate(__n, 0)’ [CWE-401] [-Wanalyzer-malloc-leak]
+  233 |         return std::size_t(__PTRDIFF_MAX__) / sizeof(_Tp);
+      |                                                         ^
+  ‘std::__detail::_Hashtable_alloc<_NodeAlloc>::__node_base** std::__detail::_Hashtable_alloc<_NodeAlloc>::_M_allocate_buckets(std::size_t) [with _NodeAlloc = std::allocator<std::__detail::_Hash_node<std::__cxx11::basic_string<char>, true> >]’: events 1-2
+    |
+    |/usr/include/c++/14/bits/hashtable_policy.h:2074:5:
+    | 2074 |     _Hashtable_alloc<_NodeAlloc>::_M_allocate_buckets(std::size_t __bkt_count)
+    |      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |     |
+    |      |     (1) entry to ‘std::__detail::_Hashtable_alloc<std::allocator<std::__detail::_Hash_node<std::__cxx11::basic_string<char>, true> > >::_M_allocate_buckets’
+    |......
+    | 2079 |       auto __ptr = __buckets_alloc_traits::allocate(__alloc, __bkt_count);
+    |      |                                                    ~
+    |      |                                                    |
+    |      |                                                    (2) inlined call to ‘std::allocator_traits<std::allocator<std::__detail::_Hash_node_base*> >::allocate’ from ‘std::__detail::_Hashtable_alloc<std::allocator<std::__detail::_Hash_node<std::__cxx11::basic_string<char>, true> > >::_M_allocate_buckets’
+    |
+    +--> ‘static constexpr _Tp* std::allocator_traits<std::allocator<_CharT> >::allocate(allocator_type&, size_type) [with _Tp = std::__detail::_Hash_node_base*]’: event 3
+           |
+           |/usr/include/c++/14/bits/alloc_traits.h:515:28:
+           |  515 |       { return __a.allocate(__n); }
+           |      |                            ^
+           |      |                            |
+           |      |                            (3) inlined call to ‘std::allocator<std::__detail::_Hash_node_base*>::allocate’ from ‘std::allocator_traits<std::allocator<std::__detail::_Hash_node_base*> >::allocate’
+           |
+           +--> ‘constexpr _Tp* std::allocator< <template-parameter-1-1> >::allocate(std::size_t) [with _Tp = std::__detail::_Hash_node_base*]’: events 4-5
+                  |
+                  |/usr/include/c++/14/bits/allocator.h:189:9:
+                  |  189 |         if (std::__is_constant_evaluated())
+                  |      |         ^~
+                  |      |         |
+                  |      |         (4) following ‘false’ branch...
+                  |......
+                  |  196 |         return __allocator_base<_Tp>::allocate(__n, 0);
+                  |      |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                  |      |                                               |
+                  |      |                                               (5) ...to here
+                  |
+    <-------------+
+    |
+  ‘_Tp* std::__new_allocator<_Tp>::allocate(size_type, const void*) [with _Tp = std::__detail::_Hash_node_base*]’: event 6
+    |
+    |/usr/include/c++/14/bits/new_allocator.h:134:53:
+    |  134 |         if (__builtin_expect(__n > this->_M_max_size(), false))
+    |      |                                                     ^
+    |      |                                                     |
+    |      |                                                     (6) inlined call to ‘std::__new_allocator<std::__detail::_Hash_node_base*>::_M_max_size’ from ‘std::__new_allocator<std::__detail::_Hash_node_base*>::allocate’
+    |
+    +--> ‘constexpr std::__new_allocator<_Tp>::size_type std::__new_allocator<_Tp>::_M_max_size() const [with _Tp = std::__detail::_Hash_node_base*]’: event 7
+           |
+           |  233 |         return std::size_t(__PTRDIFF_MAX__) / sizeof(_Tp);
+           |      |                                                         ^
+           |      |                                                         |
+           |      |                                                         (7) ‘__alloc.std::__new_allocator<std::__detail::_Hash_node_base*>::allocate(__n, 0)’ leaks here
+           |
+exit=0
+
+src/services/login_token.cpp
+exit=0
+
+src/services/smtp_mailer.cpp
+exit=124

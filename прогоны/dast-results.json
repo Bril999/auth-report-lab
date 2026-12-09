@@ -1,0 +1,55 @@
+{
+  "snapshot": "0fdf8e933c91917038964dcb1ebc699c9fe330de",
+  "execution_date": "2026-12-09",
+  "preflight": {
+    "url": "http://127.0.0.1:8081/health",
+    "curl_exit_code": 7,
+    "http_status": null
+  },
+  "http_suites_executed": 0,
+  "http_suites_passed": null,
+  "scenario_plan": [
+    {
+      "name": "Готовность AUTH",
+      "script": "GET /health",
+      "expected": "200, status=ok, service=auth",
+      "observed": "Реального HTTP-ответа нет"
+    },
+    {
+      "name": "AUTH-25",
+      "script": "signup_e2e.ps1",
+      "expected": "201, 409 при дубликате, 400 при неверных данных",
+      "observed": "Не запускался"
+    },
+    {
+      "name": "AUTH-26",
+      "script": "login_lockout_e2e.ps1",
+      "expected": "204 при входе, 401 при отказе и блокировке",
+      "observed": "Не запускался"
+    },
+    {
+      "name": "AUTH-27",
+      "script": "password_reset_e2e.ps1",
+      "expected": "204 при сбросе, 401 для недействительного кода, отзыв сессии",
+      "observed": "Не запускался"
+    },
+    {
+      "name": "AUTH-28",
+      "script": "full_login_e2e.ps1",
+      "expected": "Сессия выдаётся после третьего фактора, неполные цепочки отклоняются",
+      "observed": "Не запускался"
+    },
+    {
+      "name": "AUTH-29",
+      "script": "access_logout_e2e.ps1",
+      "expected": "401 без сессии, 403 для user, 200/201 для admin, 204 при выходе",
+      "observed": "Не запускался"
+    },
+    {
+      "name": "AUTH-30",
+      "script": "coord_integration_e2e.ps1",
+      "expected": "COORD передаёт 201/409, запись появляется в AUTH PostgreSQL",
+      "observed": "Не запускался"
+    }
+  ]
+}

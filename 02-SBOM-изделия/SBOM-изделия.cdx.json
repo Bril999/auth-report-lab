@@ -1,0 +1,444 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:6f727957-c425-5368-af7d-baf3da0f66e4",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-09T14:29:42Z",
+    "authors": [
+      {
+        "name": "Бриль Дмитрий Сергеевич"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "name": "smp_auth",
+      "version": "0.1.0",
+      "purl": "pkg:generic/secure-messaging-platform-auth@0.1.0",
+      "bom-ref": "pkg:generic/secure-messaging-platform-auth@0.1.0",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/JugadorProgrammer/secure-messaging-platform/tree/0fdf8e933c91917038964dcb1ebc699c9fe330de"
+        }
+      ],
+      "properties": [
+        {
+          "name": "auth:git-commit",
+          "value": "0fdf8e933c91917038964dcb1ebc699c9fe330de"
+        },
+        {
+          "name": "auth:bom-kind",
+          "value": "declared inventory"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "Drogon",
+      "bom-ref": "auth:libdrogon1t64",
+      "scope": "required",
+      "purl": "pkg:deb/ubuntu/libdrogon1t64?distro=ubuntu-24.04",
+      "properties": [
+        {
+          "name": "auth:source-scope",
+          "value": "Прямая, HTTP API"
+        },
+        {
+          "name": "auth:version-declaration",
+          "value": "APT без закрепления"
+        },
+        {
+          "name": "auth:runtime-version-verified",
+          "value": "false"
+        },
+        {
+          "name": "auth:catalog-version-not-runtime",
+          "value": "1.8.7+ds-1.1build1"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/drogonframework/drogon/blob/master/LICENSE"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "libcurl",
+      "bom-ref": "auth:libcurl4t64",
+      "scope": "required",
+      "purl": "pkg:deb/ubuntu/libcurl4t64?distro=ubuntu-24.04",
+      "properties": [
+        {
+          "name": "auth:source-scope",
+          "value": "Прямая, SMTP"
+        },
+        {
+          "name": "auth:version-declaration",
+          "value": "CMake ≥ 7.85, APT без закрепления"
+        },
+        {
+          "name": "auth:runtime-version-verified",
+          "value": "false"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://curl.se/docs/copyright.html"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "curl"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "OpenSSL (libcrypto)",
+      "bom-ref": "auth:libssl3t64",
+      "scope": "required",
+      "purl": "pkg:deb/ubuntu/libssl3t64?distro=ubuntu-24.04",
+      "properties": [
+        {
+          "name": "auth:source-scope",
+          "value": "Прямая, PBKDF2, хэши, ГСЧ"
+        },
+        {
+          "name": "auth:version-declaration",
+          "value": "Ветка 3.x, APT без закрепления"
+        },
+        {
+          "name": "auth:runtime-version-verified",
+          "value": "false"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://openssl-library.org/source/license/"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Trantor",
+      "bom-ref": "auth:libtrantor1",
+      "scope": "required",
+      "purl": "pkg:deb/ubuntu/libtrantor1?distro=ubuntu-24.04",
+      "properties": [
+        {
+          "name": "auth:source-scope",
+          "value": "Транзитивная, сеть и рабочие очереди"
+        },
+        {
+          "name": "auth:version-declaration",
+          "value": "APT без закрепления"
+        },
+        {
+          "name": "auth:runtime-version-verified",
+          "value": "false"
+        },
+        {
+          "name": "auth:license-note",
+          "value": "Базовая лицензия upstream, файл включает сторонние уведомления."
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/an-tao/trantor/blob/master/License"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "JsonCpp",
+      "bom-ref": "auth:libjsoncpp25",
+      "scope": "required",
+      "purl": "pkg:deb/ubuntu/libjsoncpp25?distro=ubuntu-24.04",
+      "properties": [
+        {
+          "name": "auth:source-scope",
+          "value": "Транзитивная через Drogon, JSON"
+        },
+        {
+          "name": "auth:version-declaration",
+          "value": "APT без закрепления"
+        },
+        {
+          "name": "auth:runtime-version-verified",
+          "value": "false"
+        },
+        {
+          "name": "auth:license-note",
+          "value": "MIT как доступный вариант условий upstream."
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/open-source-parsers/jsoncpp/blob/master/LICENSE"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "libpq",
+      "bom-ref": "auth:libpq5",
+      "scope": "required",
+      "purl": "pkg:deb/ubuntu/libpq5?distro=ubuntu-24.04",
+      "properties": [
+        {
+          "name": "auth:source-scope",
+          "value": "Транзитивная через Drogon, клиент БД"
+        },
+        {
+          "name": "auth:version-declaration",
+          "value": "APT без закрепления"
+        },
+        {
+          "name": "auth:runtime-version-verified",
+          "value": "false"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://www.postgresql.org/about/licence/"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "PostgreSQL"
+          }
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "name": "CA certificates",
+      "bom-ref": "auth:ca-certificates",
+      "scope": "required",
+      "purl": "pkg:deb/ubuntu/ca-certificates?distro=ubuntu-24.04",
+      "properties": [
+        {
+          "name": "auth:source-scope",
+          "value": "Среда исполнения, цепочки доверия TLS"
+        },
+        {
+          "name": "auth:version-declaration",
+          "value": "APT без закрепления"
+        },
+        {
+          "name": "auth:runtime-version-verified",
+          "value": "false"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://packages.ubuntu.com/noble/ca-certificates"
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "name": "Ubuntu",
+      "bom-ref": "auth:ubuntu",
+      "scope": "required",
+      "purl": "pkg:oci/ubuntu",
+      "properties": [
+        {
+          "name": "auth:source-scope",
+          "value": "Базовый образ сборки и исполнения"
+        },
+        {
+          "name": "auth:version-declaration",
+          "value": "Тег 24.04, без digest"
+        },
+        {
+          "name": "auth:runtime-version-verified",
+          "value": "false"
+        },
+        {
+          "name": "auth:declared-image-tag",
+          "value": "24.04"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://hub.docker.com/_/ubuntu"
+        },
+        {
+          "type": "distribution",
+          "url": "https://hub.docker.com/_/ubuntu"
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "name": "PostgreSQL",
+      "bom-ref": "auth:postgres",
+      "scope": "required",
+      "purl": "pkg:oci/postgres",
+      "properties": [
+        {
+          "name": "auth:source-scope",
+          "value": "Внешняя СУБД, Compose"
+        },
+        {
+          "name": "auth:version-declaration",
+          "value": "Тег 17, без digest"
+        },
+        {
+          "name": "auth:runtime-version-verified",
+          "value": "false"
+        },
+        {
+          "name": "auth:declared-image-tag",
+          "value": "17"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://www.postgresql.org/about/licence/"
+        },
+        {
+          "type": "distribution",
+          "url": "https://www.postgresql.org/about/licence/"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "PostgreSQL"
+          }
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "name": "Mailpit",
+      "bom-ref": "auth:mailpit",
+      "scope": "optional",
+      "purl": "pkg:oci/mailpit",
+      "properties": [
+        {
+          "name": "auth:source-scope",
+          "value": "Тестовая SMTP-служба, Compose override"
+        },
+        {
+          "name": "auth:version-declaration",
+          "value": "Тег v1.33.1, без digest"
+        },
+        {
+          "name": "auth:runtime-version-verified",
+          "value": "false"
+        },
+        {
+          "name": "auth:declared-image-tag",
+          "value": "v1.33.1"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/axllent/mailpit/blob/v1.33.1/LICENSE"
+        },
+        {
+          "type": "distribution",
+          "url": "https://hub.docker.com/r/axllent/mailpit"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:generic/secure-messaging-platform-auth@0.1.0",
+      "dependsOn": [
+        "auth:libdrogon1t64",
+        "auth:libcurl4t64",
+        "auth:libssl3t64",
+        "auth:libjsoncpp25",
+        "auth:libpq5",
+        "auth:ca-certificates",
+        "auth:ubuntu",
+        "auth:postgres",
+        "auth:mailpit"
+      ]
+    },
+    {
+      "ref": "auth:libdrogon1t64",
+      "dependsOn": [
+        "auth:libtrantor1",
+        "auth:libjsoncpp25",
+        "auth:libpq5"
+      ]
+    },
+    {
+      "ref": "auth:libcurl4t64",
+      "dependsOn": [
+        "auth:libssl3t64",
+        "auth:ca-certificates"
+      ]
+    }
+  ],
+  "compositions": [
+    {
+      "aggregate": "incomplete",
+      "assemblies": [
+        "pkg:generic/secure-messaging-platform-auth@0.1.0"
+      ],
+      "dependencies": [
+        "pkg:generic/secure-messaging-platform-auth@0.1.0"
+      ]
+    }
+  ]
+}

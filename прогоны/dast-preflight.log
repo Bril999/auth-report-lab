@@ -1,0 +1,4 @@
+
+AUTH /health, 127.0.0.1:8081
+curl: (7) Failed to connect to 127.0.0.1 port 8081 after 0 ms: Could not connect to server
+curl exit=7

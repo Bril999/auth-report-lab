@@ -1,0 +1,22 @@
+g++ (Debian 14.2.0-19) 14.2.0
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+cmake: unavailable
+docker: unavailable
+pwsh: unavailable
+clang-tidy: unavailable
+psql: unavailable
+
+password_hasher
+Password provider stub test: PASSED
+exit=0
+
+registration_validator
+Registration validation tests: PASSED
+exit=0
+
+pbkdf2_password_hasher
+exit=0
+
+recovery_codes
+AUTH-14: OK
+exit=0
